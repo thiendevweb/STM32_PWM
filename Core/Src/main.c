@@ -45,6 +45,7 @@
 
 /* USER CODE BEGIN PV */
 uint16_t flag_200ms = 0;
+uint16_t flag_500ms = 0;
 /* USER CODE END PV */
 
 /* Private function prototypes -----------------------------------------------*/
@@ -116,6 +117,11 @@ int main(void)
 		  flag_200ms = 0;
 		  HAL_GPIO_TogglePin(LED_GPIO_Port, LED_Pin);
 	  }
+
+    if (flag_500ms >= 5000)
+    {
+      flag_500ms = 0;
+    }
     /* USER CODE END WHILE */
 
     /* USER CODE BEGIN 3 */
@@ -169,6 +175,7 @@ void HAL_TIM_PeriodElapsedCallback(TIM_HandleTypeDef *htim)
 	{
 		// ISR time base
 		flag_200ms++;
+    flag_500ms++;
 	}
 }
 /* USER CODE END 4 */
